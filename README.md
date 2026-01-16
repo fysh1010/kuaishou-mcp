@@ -1,4 +1,4 @@
-﻿# Kuaishou MCP Server
+# Kuaishou MCP Server
 
 一个用于快手视频去水印和解析的 Model Context Protocol (MCP) 服务器，支持快速获取快手视频信息和无水印下载链接。
 
@@ -16,7 +16,7 @@
 
 无需手动安装，直接在 Claude Desktop 配置中使用：
 
-`json
+```json
 {
   "mcpServers": {
     "kuaishou": {
@@ -25,17 +25,17 @@
     }
   }
 }
-`
+```
 
 ### 方式二：全局安装
 
-`ash
+```bash
 npm install -g mcp-server-kuaishou
-`
+```
 
 然后在 Claude Desktop 配置中使用：
 
-`json
+```json
 {
   "mcpServers": {
     "kuaishou": {
@@ -43,20 +43,20 @@ npm install -g mcp-server-kuaishou
     }
   }
 }
-`
+```
 
 ### 方式三：从源码运行
 
-`ash
+```bash
 git clone https://github.com/fysh1010/kuaishou-mcp.git
 cd kuaishou-mcp
 npm install
 npm run build
-`
+```
 
 然后在 Claude Desktop 配置中使用：
 
-`json
+```json
 {
   "mcpServers": {
     "kuaishou": {
@@ -65,16 +65,16 @@ npm run build
     }
   }
 }
-`
+```
 
 ## 配置 Claude Desktop
 
 ### Windows
 
-1. 打开配置文件：%APPDATA%\Claude\claude_desktop_config.json
+1. 打开配置文件：`%APPDATA%\Claude\claude_desktop_config.json`
 2. 添加以下配置：
 
-`json
+```json
 {
   "mcpServers": {
     "kuaishou": {
@@ -83,19 +83,19 @@ npm run build
     }
   }
 }
-`
+```
 
 3. 保存文件并重启 Claude Desktop
 
 ### macOS
 
-1. 打开配置文件：~/Library/Application Support/Claude/claude_desktop_config.json
+1. 打开配置文件：`~/Library/Application Support/Claude/claude_desktop_config.json`
 2. 添加配置（同上）
 3. 保存文件并重启 Claude Desktop
 
 ### Linux
 
-1. 打开配置文件：~/.config/Claude/claude_desktop_config.json
+1. 打开配置文件：`~/.config/Claude/claude_desktop_config.json`
 2. 添加配置（同上）
 3. 保存文件并重启 Claude Desktop
 
@@ -106,17 +106,17 @@ npm run build
 解析快手视频链接，获取视频的完整信息。
 
 **参数：**
-- url (必填): 快手视频链接
+- `url`（必填）：快手视频链接
 
 **示例：**
 
-`
+```
 请解析这个快手视频：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
-`
+```
 
 **返回数据：**
 
-`json
+```json
 {
   "code": 200,
   "msg": "解析成功",
@@ -126,37 +126,37 @@ npm run build
     "url": "无水印视频下载链接"
   }
 }
-`
+```
 
 ### 2. get_kuaishou_video_info
 
 获取快手视频的详细信息，包括标题、封面、视频链接。
 
 **参数：**
-- url (必填): 快手视频链接
+- `url`（必填）：快手视频链接
 
 **示例：**
 
-`
+```
 获取这个视频的详细信息：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
-`
+```
 
 ### 3. remove_kuaishou_watermark
 
 去除快手视频水印，获取无水印下载链接。
 
 **参数：**
-- url (必填): 快手视频链接
+- `url`（必填）：快手视频链接
 
 **示例：**
 
-`
+```
 去除这个视频的水印：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
-`
+```
 
 **返回数据：**
 
-`json
+```json
 {
   "code": 200,
   "msg": "解析成功",
@@ -167,7 +167,7 @@ npm run build
     "noWatermarkUrl": "无水印视频下载链接"
   }
 }
-`
+```
 
 ## 使用示例
 
@@ -175,12 +175,12 @@ npm run build
 
 **用户输入：**
 
-`
+```
 帮我解析这个快手视频：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
-`
+```
 
 **Claude 会自动调用：**
-- parse_kuaishou_video 工具
+- `parse_kuaishou_video` 工具
 
 **返回结果：**
 视频的完整信息，包括标题、封面、无水印下载链接等。
@@ -189,23 +189,23 @@ npm run build
 
 **用户输入：**
 
-`
+```
 获取这个快手视频的详细信息：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
-`
+```
 
 **Claude 会自动调用：**
-- get_kuaishou_video_info 工具
+- `get_kuaishou_video_info` 工具
 
 ### 示例 3：去除水印
 
 **用户输入：**
 
-`
+```
 去除这个快手视频的水印：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
-`
+```
 
 **Claude 会自动调用：**
-- emove_kuaishou_watermark 工具
+- `remove_kuaishou_watermark` 工具
 
 **返回结果：**
 无水印视频下载链接，可以直接下载或分享。
@@ -214,10 +214,10 @@ npm run build
 
 使用 MCP Inspector 测试工具：
 
-`ash
+```bash
 cd kuaishou-mcp
 npm run inspector
-`
+```
 
 这会启动一个交互式测试界面，您可以测试所有可用的工具。
 
@@ -225,7 +225,7 @@ npm run inspector
 
 ### 项目结构
 
-`
+```
 kuaishou-mcp/
 ├── src/
 │   ├── KuaishouApi.ts    # 快手 API 封装层
@@ -234,25 +234,25 @@ kuaishou-mcp/
 ├── package.json          # 项目配置
 ├── tsconfig.json         # TypeScript 配置
 └── README.md            # 项目说明
-`
+```
 
 ### 构建项目
 
-`ash
+```bash
 npm run build
-`
+```
 
 ### 监听模式开发
 
-`ash
+```bash
 npm run watch
-`
+```
 
 ### 运行服务器
 
-`ash
+```bash
 npm start
-`
+```
 
 ## API 说明
 
@@ -271,7 +271,7 @@ npm start
 
 ## 注意事项
 
-1. **视频链接格式**：支持快手完整链接格式（如 https://www.kuaishou.com/f/xxx）
+1. **视频链接格式**：支持快手完整链接格式（如 `https://www.kuaishou.com/f/xxx`）
 2. **去水印功能**：仅用于个人学习和研究目的，请勿用于商业用途
 3. **API 限制**：使用第三方 API，可能会有调用频率限制或服务不稳定的情况
 4. **版权说明**：请遵守快手的用户协议和版权规定，尊重原创者权益
@@ -307,7 +307,7 @@ npm start
 
 **Q: 支持哪些快手链接格式？**
 
-A: 目前支持快手完整链接，如 https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
+A: 目前支持快手完整链接，如 `https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ`
 
 **Q: 去水印后的视频质量如何？**
 
@@ -323,8 +323,7 @@ A: 当前使用的第三方 API 是免费的，但可能会有调用频率限制
 
 **Q: 如何更新到最新版本？**
 
-A: 运行 
-pm update -g mcp-server-kuaishou 更新全局安装的版本。
+A: 运行 `npm update -g mcp-server-kuaishou` 更新全局安装的版本。
 
 ## 许可证
 
