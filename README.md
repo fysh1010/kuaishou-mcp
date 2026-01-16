@@ -61,7 +61,7 @@ npm run build
   "mcpServers": {
     "kuaishou": {
       "command": "node",
-      "args": ["E:\\\\path\\\\to\\\\kuaishou-mcp\\\\build\\\\index.js"]
+      "args": ["E:\\path\\to\\kuaishou-mcp\\build\\index.js"]
     }
   }
 }
@@ -109,11 +109,13 @@ npm run build
 - url (必填): 快手视频链接
 
 **示例：**
+
 `
 请解析这个快手视频：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
 `
 
 **返回数据：**
+
 `json
 {
   "code": 200,
@@ -134,6 +136,7 @@ npm run build
 - url (必填): 快手视频链接
 
 **示例：**
+
 `
 获取这个视频的详细信息：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
 `
@@ -146,11 +149,13 @@ npm run build
 - url (必填): 快手视频链接
 
 **示例：**
+
 `
 去除这个视频的水印：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
 `
 
 **返回数据：**
+
 `json
 {
   "code": 200,
@@ -169,6 +174,7 @@ npm run build
 ### 示例 1：解析视频
 
 **用户输入：**
+
 `
 帮我解析这个快手视频：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
 `
@@ -182,6 +188,7 @@ npm run build
 ### 示例 2：获取视频信息
 
 **用户输入：**
+
 `
 获取这个快手视频的详细信息：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
 `
@@ -192,6 +199,7 @@ npm run build
 ### 示例 3：去除水印
 
 **用户输入：**
+
 `
 去除这个快手视频的水印：https://www.kuaishou.com/f/X7XA0IJXjQwr5mQ
 `
